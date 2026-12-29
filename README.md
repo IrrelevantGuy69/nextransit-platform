@@ -1,5 +1,6 @@
 # NexTransit — Multi-Tenant Spatial Telemetry, 60 FPS OSRM Road-Snapped Routing & Concurrency-Safe Reservation Engine
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://nextransit-platform.vercel.app)
 [![CI](https://github.com/IrrelevantGuy69/nextransit-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/IrrelevantGuy69/nextransit-platform/actions/workflows/ci.yml)
 [![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8?style=flat&logo=go&logoColor=white)](https://golang.org)
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -9,6 +10,8 @@
 [![Next.js 15](https://img.shields.io/badge/Next.js-15_App_Router-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict_Zero--Any-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Leaflet](https://img.shields.io/badge/Leaflet-60_FPS_Imperative_Glider-199900?style=flat&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+
+> **Live Interactive Demo**: **[https://nextransit-platform.vercel.app](https://nextransit-platform.vercel.app)** — The hosted Vercel deployment runs in **interactive demo mode on the frontend** (select any workspace preset, click **Sign in to workspace**, then click **API unreachable — Open interactive demo workspace** to explore the 60 FPS OSRM spatial map, multi-role views, and 40-seat grid). The full **Go + PostgreSQL 16 (PostGIS + TimescaleDB + RLS) + Redis 7** stack runs locally via Docker using the steps in Section 6.
 
 > **Production systems engineering portfolio showcase**: High-frequency GPS telemetry ingestion, kernel-level multi-tenant Row Level Security (RLS), road-snapped OSRM routing with 1D cumulative arc-length parametrization, pessimistic concurrency-safe seat bookings with atomic waitlists, and offline-first driver breadcrumb synchronization.
 
