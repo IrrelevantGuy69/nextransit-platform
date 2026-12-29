@@ -14,7 +14,21 @@ import {
   useMapEvents,
 } from 'react-leaflet';
 import { BusSnapshot, Route as RouteEntity, Stop, StopETA } from '@/lib/api';
+import roadPolylinesData from '@/data/roadPolylines.json';
 import { LatLngTuple, StudioStop, isValidLatLng } from './types';
+
+interface PrebakedRoutePolyline {
+  code?: string;
+  distance_km?: number;
+  estimated_minutes?: number;
+  primary_polyline: [number, number][];
+  alternate_polyline: [number, number][];
+}
+
+const PREBAKED_POLYLINES: Record<string, PrebakedRoutePolyline> = roadPolylinesData as unknown as Record<
+  string,
+  PrebakedRoutePolyline
+>;
 
 export { isValidLatLng };
 
@@ -334,8 +348,16 @@ export default function FleetSpatialMap({
 
       const stopTuples = orderedStops.map((s) => [s.latitude, s.longitude] as LatLngTuple);
 
+      const prebaked = PREBAKED_POLYLINES[rt.id];
+
       let primaryCoords: LatLngTuple[] = [];
-      if (rt.primary_polyline && Array.isArray(rt.primary_polyline) && rt.primary_polyline.length >= 15) {
+      if (rt.primary_polyline && Array.isArray(rt.primary_polyline) && rt.primary_polyline.length >= 50) {
+        primaryCoords = rt.primary_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
+      }
+      if (primaryCoords.length < 15 && prebaked?.primary_polyline && prebaked.primary_polyline.length >= 15) {
+        primaryCoords = prebaked.primary_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
+      }
+      if (primaryCoords.length < 15 && rt.primary_polyline && Array.isArray(rt.primary_polyline) && rt.primary_polyline.length >= 15) {
         primaryCoords = rt.primary_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
       }
       if (primaryCoords.length < 15) {
@@ -343,7 +365,13 @@ export default function FleetSpatialMap({
       }
 
       let alternateCoords: LatLngTuple[] = [];
-      if (rt.alternate_polyline && Array.isArray(rt.alternate_polyline) && rt.alternate_polyline.length >= 15) {
+      if (rt.alternate_polyline && Array.isArray(rt.alternate_polyline) && rt.alternate_polyline.length >= 50) {
+        alternateCoords = rt.alternate_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
+      }
+      if (alternateCoords.length < 15 && prebaked?.alternate_polyline && prebaked.alternate_polyline.length >= 15) {
+        alternateCoords = prebaked.alternate_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
+      }
+      if (alternateCoords.length < 15 && rt.alternate_polyline && Array.isArray(rt.alternate_polyline) && rt.alternate_polyline.length >= 15) {
         alternateCoords = rt.alternate_polyline.filter((pt) => isValidLatLng(pt[0], pt[1])) as LatLngTuple[];
       }
       if (alternateCoords.length < 15 && primaryCoords.length >= 2) {

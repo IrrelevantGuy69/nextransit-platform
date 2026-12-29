@@ -11,7 +11,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict_Zero--Any-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Leaflet](https://img.shields.io/badge/Leaflet-60_FPS_Imperative_Glider-199900?style=flat&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 
-> **Live Interactive Demo**: **[https://nextransit-platform.vercel.app](https://nextransit-platform.vercel.app)** — The hosted Vercel deployment runs in **interactive demo mode on the frontend** (select any workspace preset, click **Sign in to workspace**, then click **API unreachable — Open interactive demo workspace** to explore the 60 FPS OSRM spatial map, multi-role views, and 40-seat grid). The full **Go + PostgreSQL 16 (PostGIS + TimescaleDB + RLS) + Redis 7** stack runs locally via Docker using the steps in Section 6.
+> **Live Interactive Demo**: **[https://nextransit-platform.vercel.app](https://nextransit-platform.vercel.app)** — The hosted Vercel deployment runs in **interactive demo mode on the frontend** with pre-baked OSRM street geometries across all 7 workspaces (pick any workspace preset and tap **Operator**, **Driver**, or **Rider** to explore the 60 FPS OSRM spatial map, multi-role views, and 40-seat grid). The full **Go + PostgreSQL 16 (PostGIS + TimescaleDB + RLS) + Redis 7** stack runs locally via Docker using the steps in Section 6.
 
 > **Production systems engineering portfolio showcase**: High-frequency GPS telemetry ingestion, kernel-level multi-tenant Row Level Security (RLS), road-snapped OSRM routing with 1D cumulative arc-length parametrization, pessimistic concurrency-safe seat bookings with atomic waitlists, and offline-first driver breadcrumb synchronization.
 

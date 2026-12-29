@@ -214,11 +214,11 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
     }
   };
 
-  const handleOfflineDemoPreview = () => {
+  const handleOfflineDemoPreview = (overrideRole?: UserRole) => {
     const grp = UNIVERSITY_DEMOS.find((u) => u.tenantId === (tenantId || selectedDemoUni)) || UNIVERSITY_DEMOS[0];
-    const matchedAcc =
-      grp.accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) ||
-      grp.accounts[0];
+    const matchedAcc = overrideRole
+      ? grp.accounts.find((a) => a.role === overrideRole) || grp.accounts[0]
+      : grp.accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) || grp.accounts[0];
     const demoUser: User = {
       id: `demo-${grp.tenantId.slice(0, 8)}-${matchedAcc.role.toLowerCase()}`,
       tenant_id: grp.tenantId,
@@ -239,7 +239,11 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
   const isNetworkUnreachableError =
     errorMessage.toLowerCase().includes('fetch') ||
     errorMessage.toLowerCase().includes('network') ||
-    errorMessage.toLowerCase().includes('connect');
+    errorMessage.toLowerCase().includes('connect') ||
+    errorMessage.toLowerCase().includes('abort') ||
+    errorMessage.toLowerCase().includes('timeout') ||
+    errorMessage.toLowerCase().includes('standby') ||
+    errorMessage.toLowerCase().includes('unreachable');
 
   const activeQuote = CAROUSEL_SLIDES[currentSlide];
   const activeUniGroup = UNIVERSITY_DEMOS.find((u) => u.tenantId === selectedDemoUni) || UNIVERSITY_DEMOS[0];
@@ -334,18 +338,43 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
             )}
 
             {errorMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed space-y-2">
-                <p>{errorMessage}</p>
-                {isNetworkUnreachableError && (
-                  <button
-                    type="button"
-                    onClick={handleOfflineDemoPreview}
-                    className="w-full py-2 px-3 rounded-lg bg-[#162A22] hover:bg-[#1E352B] text-white font-semibold text-xs transition-colors cursor-pointer"
-                  >
-                    API unreachable — Open interactive demo workspace
-                  </button>
-                )}
-              </div>
+              isNetworkUnreachableError ? (
+                <div className="mb-4 p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#162A22]/20 text-xs text-[#162A22] leading-relaxed space-y-2.5">
+                  <div className="flex items-start gap-2">
+                    <span className="mt-1.5 size-2 rounded-full bg-emerald-600 shrink-0" />
+                    <p className="font-medium">
+                      Live API server is in standby — explore the full interactive demo workspace below
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleOfflineDemoPreview('OPERATOR_ADMIN')}
+                      className="min-h-[42px] py-2 px-2.5 rounded-xl bg-[#162A22] hover:bg-[#1E352B] text-white font-semibold text-xs transition-colors cursor-pointer"
+                    >
+                      Operator
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOfflineDemoPreview('DRIVER')}
+                      className="min-h-[42px] py-2 px-2.5 rounded-xl bg-white hover:bg-neutral-100 text-[#162A22] border border-[#162A22]/25 font-semibold text-xs transition-colors cursor-pointer"
+                    >
+                      Driver
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOfflineDemoPreview('RIDER')}
+                      className="min-h-[42px] py-2 px-2.5 rounded-xl bg-white hover:bg-neutral-100 text-[#162A22] border border-[#162A22]/25 font-semibold text-xs transition-colors cursor-pointer"
+                    >
+                      Rider
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
+                  <p>{errorMessage}</p>
+                </div>
+              )
             )}
 
             <form onSubmit={handleSubmit} className="space-y-3">
@@ -454,7 +483,7 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <button
                   type="submit"
                   disabled={isLoading}
@@ -462,6 +491,36 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
                 >
                   {isLoading ? 'Processing...' : isSignUp ? 'Create account' : 'Sign in to workspace'}
                 </button>
+                {!isSignUp && (
+                  <div className="pt-1">
+                    <p className="text-[11px] text-neutral-500 text-center mb-1.5">
+                      One-tap offline demo preview ({activeUniGroup.universityName}):
+                    </p>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleOfflineDemoPreview('OPERATOR_ADMIN')}
+                        className="min-h-[38px] py-1.5 px-2 rounded-xl bg-[#F7F6F2] hover:bg-[#ECEAE2] text-[#162A22] border border-neutral-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        Operator
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOfflineDemoPreview('DRIVER')}
+                        className="min-h-[38px] py-1.5 px-2 rounded-xl bg-[#F7F6F2] hover:bg-[#ECEAE2] text-[#162A22] border border-neutral-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        Driver
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOfflineDemoPreview('RIDER')}
+                        className="min-h-[38px] py-1.5 px-2 rounded-xl bg-[#F7F6F2] hover:bg-[#ECEAE2] text-[#162A22] border border-neutral-200 text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        Rider
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </form>
           </div>
