@@ -189,7 +189,7 @@ export function RoutePanel({
   const delayDisplay = `+${(activeBus?.delay_minutes || 0).toFixed(1)}m traffic delay`;
 
   return (
-    <div className="flex flex-col h-full max-h-[calc(100vh-180px)] overflow-hidden bg-white rounded-2xl shadow-sm border border-[#E5E3DA] p-3 font-sans text-[#162A22]">
+    <div className="flex flex-col h-full max-h-[420px] md:max-h-[calc(100vh-180px)] overflow-hidden bg-white rounded-2xl shadow-sm border border-[#E5E3DA] p-3 font-sans text-[#162A22]">
       <div className="shrink-0 mb-2">
         <div className="flex items-start justify-between gap-2">
           <div>

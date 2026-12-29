@@ -5133,9 +5133,9 @@ export default function Home() {
   }
 
   return (
-    <div className="p-2 sm:p-4 lg:p-6 min-h-screen bg-canvas text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="p-2 sm:p-4 lg:p-6 min-h-screen bg-canvas text-foreground font-sans selection:bg-primary selection:text-primary-foreground overflow-x-hidden">
       {notification && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl shadow-xl bg-card border border-foreground/10 text-sm font-medium animate-in fade-in slide-in-from-top-4 duration-300">
+        <div className="fixed top-3 left-3 right-3 sm:left-auto sm:top-6 sm:right-6 z-50 flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3 rounded-2xl shadow-xl bg-card border border-foreground/10 text-xs sm:text-sm font-medium animate-in fade-in slide-in-from-top-4 duration-300">
           {notification.type === 'success' ? (
             <CheckCircle2 className="size-4 text-chart-5 flex-shrink-0" />
           ) : (
@@ -5175,7 +5175,7 @@ export default function Home() {
           <div>
             <a
               href="#dashboard"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs font-medium text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5 whitespace-nowrap"
             >
               <span>Enter Control Center</span>
               <ArrowRight className="size-3.5" />
@@ -5253,11 +5253,11 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="absolute -bottom-6 right-2 grid size-40 place-items-center rounded-full bg-sage text-center shadow-[0_20px_40px_-20px_oklch(0.3_0.05_160/0.6)] ring-8 ring-background sm:-right-4 sm:size-44">
+              <div className="absolute -bottom-4 right-1 grid size-32 place-items-center rounded-full bg-sage text-center shadow-[0_20px_40px_-20px_oklch(0.3_0.05_160/0.6)] ring-6 sm:ring-8 ring-background sm:-bottom-6 sm:-right-4 sm:size-44">
                 <div>
                   <Gauge className="mx-auto size-5 text-chart-5" aria-hidden="true" />
-                  <p className="mt-1.5 text-3xl font-semibold tracking-tight">99.2%</p>
-                  <p className="mt-0.5 px-6 text-xs leading-snug text-foreground/70">On-time transit corridor deliveries</p>
+                  <p className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight">99.2%</p>
+                  <p className="mt-0.5 px-3 sm:px-6 text-[10px] sm:text-xs leading-snug text-foreground/70">On-time transit corridor deliveries</p>
                 </div>
               </div>
             </div>
@@ -6000,7 +6000,7 @@ export default function Home() {
                           <span>Windshield ⮝</span>
                         </div>
 
-                        <div className="grid grid-cols-10 gap-2 overflow-x-auto pb-2">
+                        <div className="grid grid-cols-[repeat(10,minmax(2.25rem,1fr))] gap-2 overflow-x-auto pb-2">
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((rowNum) => {
                             const seatA = seats.find((s) => s.seat_number === `${rowNum}A`);
                             const seatB = seats.find((s) => s.seat_number === `${rowNum}B`);
@@ -6057,7 +6057,7 @@ export default function Home() {
                         </div>
 
                         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-foreground/5 text-xs">
-                          <div className="flex items-center gap-3 text-[11px] font-sans">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-sans">
                             <span className="inline-flex items-center gap-1.5">
                               <span className="size-3 rounded bg-white border border-black/[0.15]" />
                               <span>Available</span>
@@ -6139,7 +6139,7 @@ export default function Home() {
                           )}
 
                           {activeTenant.sector_type === 'UNIVERSITY_CAMPUS' && (
-                            <div className="p-3 rounded-2xl bg-[#E6F4EA]/60 border border-[#162A22]/10 flex items-center justify-between text-xs font-sans">
+                            <div className="p-3 rounded-2xl bg-[#E6F4EA]/60 border border-[#162A22]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-sans">
                               <div className="flex items-center gap-2">
                                 <GraduationCap className="size-4 text-[#162A22]" />
                                 <span className="font-semibold text-[#162A22]">Active 2026/2027 Academic Semester Pass</span>
@@ -6415,7 +6415,7 @@ export default function Home() {
                   <div className={cn('w-full', radarViewTab === 'map' ? 'block' : 'hidden')}>
                     <div className={cn('w-full', isCreatingRoute ? 'flex flex-col lg:flex-row gap-4 items-stretch' : 'space-y-4')}>
                       {isCreatingRoute && (
-                        <div className="w-full lg:w-96 flex-shrink-0 rounded-[26px] bg-white/95 backdrop-blur-md p-5 border border-black/10 shadow-lg space-y-4 font-sans flex flex-col justify-between overflow-y-auto min-h-[560px] h-[560px]">
+                        <div className="w-full lg:w-96 flex-shrink-0 rounded-[26px] bg-white/95 backdrop-blur-md p-4 sm:p-5 border border-black/10 shadow-lg space-y-4 font-sans flex flex-col justify-between overflow-y-auto h-auto max-h-[480px] lg:max-h-none lg:min-h-[560px] lg:h-[560px]">
                           <div className="space-y-3.5 flex-1 min-h-0 overflow-y-auto pr-1">
                             <div className="flex items-center justify-between pb-3 border-b border-black/[0.06]">
                               <div className="flex items-center gap-2 min-w-0">
@@ -7047,7 +7047,7 @@ export default function Home() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Filter records…"
-                      className="px-3.5 py-1.5 rounded-full bg-[#F7F6F2] border border-black/[0.08] text-xs font-sans text-[#162A22] outline-none w-48 focus:ring-2 focus:ring-[#162A22]/20 transition-all"
+                      className="px-3.5 py-1.5 rounded-full bg-[#F7F6F2] border border-black/[0.08] text-xs font-sans text-[#162A22] outline-none w-full sm:w-48 focus:ring-2 focus:ring-[#162A22]/20 transition-all"
                     />
                     {managementTab === 'buses' && (
                       <button
@@ -7092,9 +7092,9 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="max-h-[320px] overflow-y-auto">
+                <div className="max-h-[320px] overflow-auto">
                   {managementTab === 'buses' && (
-                    <table className="w-full text-left text-xs font-sans">
+                    <table className="w-full min-w-[600px] text-left text-xs font-sans">
                       <thead>
                         <tr className="border-b border-black/[0.04] text-black/50">
                           <th className="pb-3 px-3.5 font-medium">Vehicle</th>
@@ -7196,7 +7196,7 @@ export default function Home() {
                   )}
 
                   {managementTab === 'waypoints' && (
-                    <table className="w-full text-left text-xs font-sans">
+                    <table className="w-full min-w-[600px] text-left text-xs font-sans">
                       <thead>
                         <tr className="border-b border-black/[0.04] text-black/50">
                           <th className="pb-3 px-3.5 font-medium">Seq</th>
@@ -7260,7 +7260,7 @@ export default function Home() {
                   )}
 
                   {managementTab === 'geofence' && (
-                    <table className="w-full text-left text-xs font-sans">
+                    <table className="w-full min-w-[600px] text-left text-xs font-sans">
                       <thead>
                         <tr className="border-b border-black/[0.04] text-black/50">
                           <th className="pb-3 px-3.5 font-medium">Triggered</th>
@@ -7366,7 +7366,7 @@ export default function Home() {
                   )}
 
                   {managementTab === 'members' && (
-                    <table className="w-full text-left text-xs font-sans">
+                    <table className="w-full min-w-[600px] text-left text-xs font-sans">
                       <thead>
                         <tr className="border-b border-black/[0.04] text-black/50">
                           <th className="pb-3 px-3.5 font-medium">Email</th>
@@ -7819,14 +7819,14 @@ export default function Home() {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full min-w-[540px] text-left text-xs">
                       <thead>
                         <tr className="border-b border-black/[0.04] text-[11px] font-semibold text-muted-foreground">
-                          <th className="pb-3 font-medium">Fleet code</th>
-                          <th className="pb-3 font-medium">Model & plate</th>
-                          <th className="pb-3 font-medium text-center">Capacity</th>
-                          <th className="pb-3 font-medium">Assigned driver</th>
-                          <th className="pb-3 font-medium text-right">Status</th>
+                          <th className="pb-3 pr-3 font-medium">Fleet code</th>
+                          <th className="pb-3 pr-3 font-medium">Model & plate</th>
+                          <th className="pb-3 px-3 font-medium text-center">Capacity</th>
+                          <th className="pb-3 px-3 font-medium">Assigned driver</th>
+                          <th className="pb-3 pl-3 font-medium text-right">Status</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-black/[0.03]">
@@ -7846,23 +7846,23 @@ export default function Home() {
 
                           return (
                             <tr key={bus.id} className="hover:bg-muted/20 transition-colors">
-                              <td className="py-3 font-sans font-semibold text-foreground">
+                              <td className="py-3 pr-3 font-sans font-semibold text-foreground whitespace-nowrap">
                                 <span className="inline-flex items-center gap-1.5">
                                   <span className="size-1.5 rounded-full bg-[#162A22]" />
                                   {bus.fleet_code}
                                 </span>
                               </td>
-                              <td className="py-3">
+                              <td className="py-3 pr-3">
                                 <div className="font-medium text-foreground">{bus.model}</div>
                                 <div className="font-sans text-[11px] text-muted-foreground">{bus.plate_number}</div>
                               </td>
-                              <td className="py-3 text-center font-sans font-medium text-foreground">
+                              <td className="py-3 px-3 text-center font-sans font-medium text-foreground whitespace-nowrap">
                                 {bus.capacity} seats
                               </td>
-                              <td className="py-3 font-sans text-muted-foreground text-[11px]">
+                              <td className="py-3 px-3 font-sans text-muted-foreground text-[11px] whitespace-nowrap">
                                 {driverName}
                               </td>
-                              <td className="py-3 text-right">
+                              <td className="py-3 pl-3 text-right whitespace-nowrap">
                                 <span
                                   className={cn(
                                     'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium border',
@@ -7926,7 +7926,7 @@ export default function Home() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs text-muted-foreground pb-1 border-b border-black/[0.03]">
                       <span>Station & waypoint</span>
-                      <div className="flex items-center gap-6">
+                      <div className="flex items-center gap-3 sm:gap-6">
                         <span>Offset</span>
                         <span>Estimated dwell</span>
                       </div>
@@ -7961,7 +7961,7 @@ export default function Home() {
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-6 shrink-0 font-sans text-xs">
+                              <div className="flex items-center gap-3 sm:gap-6 shrink-0 font-sans text-xs">
                                 <span className="text-muted-foreground">{distStep} km</span>
                                 <span className="text-emerald-800 font-medium bg-emerald-50 px-2 py-0.5 rounded-full text-[11px]">
                                   {dwellTime}
@@ -8202,7 +8202,7 @@ export default function Home() {
                     </div>
                     {loadTestResult ? (
                       <div className="space-y-3">
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           <div className="bg-white p-3.5 rounded-xl border border-black/[0.04]">
                             <span className="text-[10px] text-black/50 block font-sans">Throughput</span>
                             <span className="text-lg font-bold text-[#162A22] font-sans">
@@ -8240,7 +8240,7 @@ export default function Home() {
                     </div>
                     {clashResult ? (
                       <div className="space-y-3">
-                        <div className="grid grid-cols-3 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                           <div className="bg-white p-3.5 rounded-xl border border-black/[0.04]">
                             <span className="text-[10px] text-black/50 block font-sans">Lock Acquired</span>
                             <span className="text-lg font-bold text-[#162A22] font-sans">

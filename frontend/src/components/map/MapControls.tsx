@@ -20,8 +20,8 @@ export function MapControls({
   onRecenter,
 }: MapControlsProps) {
   return (
-    <div className="pointer-events-none absolute bottom-6 right-4 z-[500] flex items-end gap-3">
-      <label className="pointer-events-auto flex cursor-pointer items-center gap-3 rounded-full border border-black/10 bg-white/95 backdrop-blur-md px-4 py-2 text-xs font-semibold shadow-md text-[#162A22] transition-all duration-200">
+    <div className="pointer-events-none absolute bottom-3 right-3 sm:bottom-6 sm:right-4 z-[500] flex items-end gap-2 sm:gap-3">
+      <label className="pointer-events-auto flex cursor-pointer items-center gap-2 sm:gap-3 rounded-full border border-black/10 bg-white/95 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold shadow-md text-[#162A22] transition-all duration-200">
         Routes
         <button
           type="button"

@@ -389,7 +389,7 @@ export default function FleetSpatialMap({
   return (
     <div
       ref={mapContainerRef}
-      className={`w-full min-h-[560px] h-[560px] relative rounded-[28px] overflow-hidden bg-muted ${
+      className={`w-full min-h-[430px] h-[430px] sm:min-h-[520px] sm:h-[520px] lg:min-h-[560px] lg:h-[560px] relative rounded-[28px] overflow-hidden bg-muted ${
         isStudioActive ? 'cursor-crosshair' : ''
       }`}
     >
@@ -409,8 +409,8 @@ export default function FleetSpatialMap({
             if (onReady) onReady(map);
           }
         }}
-        style={{ width: '100%', height: '560px', minHeight: '560px' }}
-        className="w-full h-[560px] min-h-[560px] relative rounded-[28px] overflow-hidden"
+        style={{ width: '100%', height: '100%' }}
+        className="w-full h-full min-h-[430px] sm:min-h-[520px] lg:min-h-[560px] relative rounded-[28px] overflow-hidden"
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

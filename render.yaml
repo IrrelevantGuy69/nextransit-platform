@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: nextransit-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8081"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: nextransit-redis
+          property: connectionString
+      - key: OSRM_BASE_URL
+        value: https://router.project-osrm.org
+
+  - type: keyvalue
+    name: nextransit-redis
+    plan: free
+    ipAllowList: []

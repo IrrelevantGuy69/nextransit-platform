@@ -33,7 +33,7 @@ import { isValidLatLng, ROUTE_PALETTE } from './FleetSpatialMap';
 const FleetSpatialMap = dynamic(() => import('./FleetSpatialMap'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[560px] relative rounded-[28px] overflow-hidden flex items-center justify-center bg-card border border-border">
+    <div className="w-full h-[430px] sm:h-[520px] lg:h-[560px] relative rounded-[28px] overflow-hidden flex items-center justify-center bg-card border border-border">
       <div className="flex items-center gap-2.5 text-xs font-sans text-muted-foreground animate-pulse">
         <Navigation className="size-4 text-[#162A22] animate-spin" />
         <span>Connecting to live transit stream…</span>
@@ -339,7 +339,7 @@ export function LiveSpatialDashboard({
         </div>
       )}
 
-      <div className="w-full min-h-[560px] h-[560px] relative rounded-[28px] overflow-hidden border border-black/[0.06] shadow-sm">
+      <div className="w-full min-h-[430px] h-[430px] sm:min-h-[520px] sm:h-[520px] lg:min-h-[560px] lg:h-[560px] relative rounded-[28px] overflow-hidden border border-black/[0.06] shadow-sm">
         <FleetSpatialMap
           tenantId={tenantId}
           stops={safeStops}
@@ -369,15 +369,15 @@ export function LiveSpatialDashboard({
 
         {!isStudioActive && (
           <div
-            className={`absolute top-4 right-4 z-[500] pointer-events-auto flex flex-wrap items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl border border-black/10 shadow-lg font-sans transition-all duration-300 ${
-              isPanelCollapsed ? 'left-4' : 'left-4 lg:left-[368px]'
+            className={`absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:right-4 z-[500] pointer-events-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 bg-white/95 backdrop-blur-md px-3 py-2 sm:px-4 rounded-2xl border border-black/10 shadow-lg font-sans transition-all duration-300 ${
+              isPanelCollapsed ? 'sm:left-4' : 'sm:left-4 lg:left-[368px]'
             }`}
           >
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0 w-full">
               <button
                 type="button"
                 onClick={() => setIsPanelCollapsed((prev) => !prev)}
-                className="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#F7F6F2] hover:bg-[#EFECE6] text-[#162A22] border border-black/[0.08] transition-colors cursor-pointer flex items-center gap-1.5"
+                className="hidden md:flex px-2.5 py-1 rounded-xl text-xs font-medium bg-[#F7F6F2] hover:bg-[#EFECE6] text-[#162A22] border border-black/[0.08] transition-colors cursor-pointer items-center gap-1.5"
                 title={isPanelCollapsed ? 'Expand waypoints panel' : 'Collapse waypoints panel'}
               >
                 {isPanelCollapsed ? (
@@ -393,10 +393,10 @@ export function LiveSpatialDashboard({
                 )}
               </button>
 
-              <div className="h-4 w-px bg-black/10 mx-0.5 hidden sm:block" />
+              <div className="h-4 w-px bg-black/10 mx-0.5 hidden md:block" />
 
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#162A22]">
-                <span className="text-[11px] font-medium text-black/50">Corridor:</span>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#162A22] min-w-0 max-w-full">
+                <span className="text-[11px] font-medium text-black/50 shrink-0">Corridor:</span>
                 <select
                   value={selectedRouteId}
                   onChange={(e) => {
@@ -408,7 +408,7 @@ export function LiveSpatialDashboard({
                       if (!busMatches) onSelectBus('');
                     }
                   }}
-                  className="bg-[#F7F6F2] hover:bg-[#EFECE6] border border-black/[0.08] text-[#162A22] text-xs font-medium rounded-xl px-2.5 py-1 outline-none cursor-pointer transition-colors"
+                  className="bg-[#F7F6F2] hover:bg-[#EFECE6] border border-black/[0.08] text-[#162A22] text-xs font-medium rounded-xl px-2.5 py-1 outline-none cursor-pointer transition-colors min-w-0 max-w-[190px] sm:max-w-[260px] truncate"
                 >
                   <option value="all">All corridors ({safeRoutes.length || 5})</option>
                   {safeRoutes.map((rt) => (
@@ -421,11 +421,11 @@ export function LiveSpatialDashboard({
 
               <div className="h-4 w-px bg-black/10 mx-1 hidden sm:block" />
 
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible max-w-full pb-0.5 sm:pb-0">
                 <button
                   type="button"
                   onClick={() => onSelectBus('')}
-                  className={`px-3 py-1 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                  className={`shrink-0 px-3 py-1 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                     !selectedBusId || selectedBusId === 'ALL' || selectedBusId === 'all'
                       ? 'bg-[#162A22] text-white shadow-xs'
                       : 'bg-[#F7F6F2] hover:bg-[#EFECE6] text-[#162A22] border border-black/[0.06]'
@@ -458,7 +458,7 @@ export function LiveSpatialDashboard({
                       key={bus.bus_id}
                       type="button"
                       onClick={() => onSelectBus(bus.bus_id)}
-                      className={`px-2.5 py-1 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                      className={`shrink-0 px-2.5 py-1 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
                         isSelected
                           ? 'bg-[#162A22] text-white shadow-xs'
                           : 'bg-[#F7F6F2] hover:bg-[#EFECE6] text-[#162A22] border border-black/[0.06]'
@@ -522,6 +522,32 @@ export function LiveSpatialDashboard({
           </div>
         )}
       </div>
+
+      {!isStudioActive && (
+        <div className="block md:hidden w-full">
+          <RoutePanel
+            role={currentRole}
+            routes={safeRoutes}
+            activeRoute={activeRoute}
+            stops={safeStops}
+            snapshots={safeSnapshots}
+            selectedBusId={selectedBusId}
+            onSelectBus={onSelectBus}
+            onResetTrip={onResetTrip}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
+            selectedRouteId={selectedRouteId}
+            onRouteChange={setSelectedRouteId}
+            stopETAs={safeEtas}
+            transitEvents={safeEvents}
+            onSelectStop={(lat: number, lng: number) => {
+              if (mapInstance && isValidLatLng(lat, lng)) {
+                mapInstance.setView([lat, lng], 16, { animate: true });
+              }
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

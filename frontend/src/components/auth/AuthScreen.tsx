@@ -214,13 +214,40 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
     }
   };
 
+  const handleOfflineDemoPreview = () => {
+    const grp = UNIVERSITY_DEMOS.find((u) => u.tenantId === (tenantId || selectedDemoUni)) || UNIVERSITY_DEMOS[0];
+    const matchedAcc =
+      grp.accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) ||
+      grp.accounts[0];
+    const demoUser: User = {
+      id: `demo-${grp.tenantId.slice(0, 8)}-${matchedAcc.role.toLowerCase()}`,
+      tenant_id: grp.tenantId,
+      email: matchedAcc.email,
+      role: matchedAcc.role,
+      full_name: `${matchedAcc.roleLabel} · ${grp.universityName}`,
+      created_at: '2026-10-20T12:00:00.000Z',
+    };
+    const demoToken = `demo-preview-${grp.tenantId.slice(0, 8)}`;
+    api.setToken(demoToken);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('nextransit_auth', JSON.stringify({ token: demoToken, user: demoUser }));
+      localStorage.setItem('transit_auth_token', demoToken);
+    }
+    onAuthSuccess(demoUser, demoToken);
+  };
+
+  const isNetworkUnreachableError =
+    errorMessage.toLowerCase().includes('fetch') ||
+    errorMessage.toLowerCase().includes('network') ||
+    errorMessage.toLowerCase().includes('connect');
+
   const activeQuote = CAROUSEL_SLIDES[currentSlide];
   const activeUniGroup = UNIVERSITY_DEMOS.find((u) => u.tenantId === selectedDemoUni) || UNIVERSITY_DEMOS[0];
 
   return (
     <div className="bg-[#F7F6F2] min-h-screen flex items-center justify-center p-0 md:p-6 lg:p-10 font-sans text-neutral-900 antialiased selection:bg-neutral-900 selection:text-white">
-      <main className="w-full max-w-[1240px] min-h-screen md:min-h-[820px] md:h-[820px] max-h-[960px] bg-white md:rounded-[28px] shadow-2xl overflow-hidden flex flex-col md:flex-row relative border border-neutral-200/80">
-        <section className="w-full md:w-1/2 h-full flex flex-col justify-between p-6 sm:p-8 lg:p-10 relative z-10 overflow-y-auto bg-white [background-image:radial-gradient(rgba(17,24,39,0.08)_1px,transparent_1px)] [background-size:18px_18px]">
+      <main className="w-full max-w-[1240px] min-h-screen md:min-h-[820px] md:h-[820px] md:max-h-[960px] bg-white md:rounded-[28px] shadow-2xl md:overflow-hidden flex flex-col md:flex-row relative border border-neutral-200/80">
+        <section className="w-full md:w-1/2 md:h-full flex flex-col justify-between p-5 sm:p-8 lg:p-10 relative z-10 overflow-y-auto bg-white [background-image:radial-gradient(rgba(17,24,39,0.08)_1px,transparent_1px)] [background-size:18px_18px]">
           <svg className="absolute -top-7 -left-7 w-56 h-56 text-black opacity-[0.035] pointer-events-none select-none" fill="currentColor" viewBox="0 0 100 100">
             <rect height="90" rx="3" width="6" x="47" y="5" />
             <rect height="6" rx="3" width="90" x="5" y="47" />
@@ -307,8 +334,17 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
             )}
 
             {errorMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed">
-                {errorMessage}
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed space-y-2">
+                <p>{errorMessage}</p>
+                {isNetworkUnreachableError && (
+                  <button
+                    type="button"
+                    onClick={handleOfflineDemoPreview}
+                    className="w-full py-2 px-3 rounded-lg bg-[#162A22] hover:bg-[#1E352B] text-white font-semibold text-xs transition-colors cursor-pointer"
+                  >
+                    API unreachable — Open interactive demo workspace
+                  </button>
+                )}
               </div>
             )}
 
@@ -447,7 +483,7 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
           </footer>
         </section>
 
-        <section className="w-full md:w-1/2 h-[420px] md:h-full relative overflow-hidden bg-neutral-950 flex flex-col justify-end">
+        <section className="w-full md:w-1/2 min-h-[340px] sm:h-[400px] md:h-full relative overflow-hidden bg-neutral-950 flex flex-col justify-end">
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
             {CAROUSEL_SLIDES.map((slide, idx) => (
               <article
@@ -478,7 +514,7 @@ export function AuthScreen({ tenants, api, onAuthSuccess }: AuthScreenProps) {
             ))}
           </div>
 
-          <div className="relative z-20 px-8 pb-8 pt-4 text-white flex flex-col justify-end">
+          <div className="relative z-20 px-5 sm:px-8 pb-6 sm:pb-8 pt-4 text-white flex flex-col justify-end">
             <blockquote className="mb-6 max-w-[480px] mx-auto text-center md:text-left">
               <p className="text-base sm:text-lg lg:text-[19px] font-normal leading-snug text-neutral-100 tracking-tight drop-shadow-sm min-h-[64px]">
                 {activeQuote.quote}
